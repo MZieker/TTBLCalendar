@@ -393,6 +393,17 @@ main {
   white-space: normal;
 }
 
+.standings-table th:nth-child(n + 3),
+.standings-table td:nth-child(n + 3) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.standings-table abbr {
+  text-decoration: none;
+  cursor: help;
+}
+
 .standings-table thead th {
   background: var(--bd-red);
   color: var(--bd-white);

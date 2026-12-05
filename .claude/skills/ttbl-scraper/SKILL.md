@@ -76,11 +76,13 @@ def find_bundesliga_table(soup):
   "siege": 1,
   "niederlagen": 0,
   "punkte": 2,
-  "satzdifferenz": 3
+  "satzdifferenz": 3,
+  "einzel_gewonnen": 3,
+  "einzel_verloren": 0
 }
 ```
 
-`satzdifferenz` fehlt im Objekt, wenn sie sich nicht extrahieren ließ (`if satzdifferenz is not None: team["satzdifferenz"] = ...`) — kein `null`-Wert, sondern das Feld wird ausgelassen. Der Frontend-Code (`script.js`) verwendet dieses Feld aktuell nicht, verlässt sich also nicht auf seine Anwesenheit.
+`satzdifferenz` fehlt im Objekt, wenn sie sich nicht extrahieren ließ (`if satzdifferenz is not None: team["satzdifferenz"] = ...`) — kein `null`-Wert, sondern das Feld wird ausgelassen. Dasselbe gilt für `einzel_gewonnen`/`einzel_verloren` (aus der Spiele-Spalte `"27 : 6"`, per `number_pair()` gelesen; eigene Namen, weil `spiele` schon die Begegnungen meint). `script.js` zeigt alle drei Felder an und rendert „–“, wenn eines fehlt.
 
 Beide Dateien: UTF-8, `json.dumps(..., ensure_ascii=False, indent=2)` + abschließender Zeilenumbruch — Umlaute bleiben lesbar im Klartext statt als `\uXXXX`-Escapes.
 

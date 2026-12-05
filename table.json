@@ -6,6 +6,8 @@
     "siege": 9,
     "niederlagen": 0,
     "punkte": 18,
+    "einzel_gewonnen": 27,
+    "einzel_verloren": 6,
     "satzdifferenz": 21
   },
   {
@@ -15,6 +17,8 @@
     "siege": 6,
     "niederlagen": 3,
     "punkte": 12,
+    "einzel_gewonnen": 20,
+    "einzel_verloren": 14,
     "satzdifferenz": 6
   },
   {
@@ -24,6 +28,8 @@
     "siege": 6,
     "niederlagen": 3,
     "punkte": 12,
+    "einzel_gewonnen": 21,
+    "einzel_verloren": 16,
     "satzdifferenz": 5
   },
   {
@@ -33,6 +39,8 @@
     "siege": 6,
     "niederlagen": 3,
     "punkte": 12,
+    "einzel_gewonnen": 19,
+    "einzel_verloren": 15,
     "satzdifferenz": 4
   },
   {
@@ -42,6 +50,8 @@
     "siege": 5,
     "niederlagen": 4,
     "punkte": 10,
+    "einzel_gewonnen": 19,
+    "einzel_verloren": 19,
     "satzdifferenz": 0
   },
   {
@@ -51,6 +61,8 @@
     "siege": 5,
     "niederlagen": 4,
     "punkte": 10,
+    "einzel_gewonnen": 19,
+    "einzel_verloren": 20,
     "satzdifferenz": -1
   },
   {
@@ -60,6 +72,8 @@
     "siege": 4,
     "niederlagen": 5,
     "punkte": 8,
+    "einzel_gewonnen": 17,
+    "einzel_verloren": 18,
     "satzdifferenz": -1
   },
   {
@@ -69,6 +83,8 @@
     "siege": 3,
     "niederlagen": 6,
     "punkte": 6,
+    "einzel_gewonnen": 19,
+    "einzel_verloren": 20,
     "satzdifferenz": -1
   },
   {
@@ -78,6 +94,8 @@
     "siege": 3,
     "niederlagen": 6,
     "punkte": 6,
+    "einzel_gewonnen": 19,
+    "einzel_verloren": 22,
     "satzdifferenz": -3
   },
   {
@@ -87,6 +105,8 @@
     "siege": 3,
     "niederlagen": 6,
     "punkte": 6,
+    "einzel_gewonnen": 16,
+    "einzel_verloren": 24,
     "satzdifferenz": -8
   },
   {
@@ -96,6 +116,8 @@
     "siege": 2,
     "niederlagen": 7,
     "punkte": 4,
+    "einzel_gewonnen": 15,
+    "einzel_verloren": 24,
     "satzdifferenz": -9
   },
   {
@@ -105,6 +127,8 @@
     "siege": 2,
     "niederlagen": 7,
     "punkte": 4,
+    "einzel_gewonnen": 12,
+    "einzel_verloren": 25,
     "satzdifferenz": -13
   }
 ]

@@ -9,7 +9,9 @@ Die Seite enthaelt genau eine <table> mit den Spalten Rang, Team, Beg.
 Einzelspiele), +/- (Differenz aus der Spiele-Spalte) und Punkte (eigene :
 gegnerische Punkte, jeweils 2 Punkte pro Sieg). Aus der Punkte-Spalte wird
 nur die eigene Punktzahl uebernommen; aus der +/--Spalte die Spieldifferenz
-als naeherungsweises Aequivalent zur "Satzdifferenz".
+als naeherungsweises Aequivalent zur "Satzdifferenz". Die Spiele-Spalte wird
+als einzel_gewonnen / einzel_verloren gespeichert (im JSON heisst "spiele"
+bereits die Zahl der Begegnungen).
 """
 
 from __future__ import annotations
@@ -41,6 +43,14 @@ def first_number(text: str) -> int | None:
     return int(match.group()) if match else None
 
 
+def number_pair(text: str) -> tuple[int, int] | None:
+    """Liest ein Zahlenpaar wie "27 : 6"; None, wenn es nicht genau zwei Zahlen sind."""
+    numbers = NUMBER_PATTERN.findall(text)
+    if len(numbers) != 2:
+        return None
+    return int(numbers[0]), int(numbers[1])
+
+
 def parse_table(table) -> list[dict]:
     teams = []
     for row in table.find_all("tr"):
@@ -57,7 +67,7 @@ def parse_table(table) -> list[dict]:
             beg_cell,
             s_cell,
             n_cell,
-            _spiele_cell,
+            einzel_cell,
             diff_cell,
             punkte_cell,
         ) = cells[:8]
@@ -73,6 +83,7 @@ def parse_table(table) -> list[dict]:
         spiele = first_number(beg_cell.get_text(strip=True))
         siege = first_number(s_cell.get_text(strip=True))
         niederlagen = first_number(n_cell.get_text(strip=True))
+        einzel = number_pair(einzel_cell.get_text(strip=True))
         satzdifferenz = first_number(diff_cell.get_text(strip=True))
         punkte = first_number(punkte_cell.get_text(strip=True))
 
@@ -87,6 +98,8 @@ def parse_table(table) -> list[dict]:
             "niederlagen": niederlagen,
             "punkte": punkte,
         }
+        if einzel is not None:
+            team["einzel_gewonnen"], team["einzel_verloren"] = einzel
         if satzdifferenz is not None:
             team["satzdifferenz"] = satzdifferenz
 

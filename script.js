@@ -38,6 +38,20 @@ async function loadTable() {
   return rawTable.slice().sort((a, b) => a.platz - b.platz);
 }
 
+function formatOptional(value) {
+  return value === undefined || value === null ? "–" : value;
+}
+
+function formatEinzel(team) {
+  if (team.einzel_gewonnen === undefined || team.einzel_verloren === undefined) return "–";
+  return `${team.einzel_gewonnen}:${team.einzel_verloren}`;
+}
+
+function formatDifferenz(value) {
+  if (value === undefined || value === null) return "–";
+  return value > 0 ? `+${value}` : String(value);
+}
+
 function renderTable(table) {
   const body = document.getElementById("standings-body");
   body.innerHTML = "";
@@ -49,8 +63,12 @@ function renderTable(table) {
     row.innerHTML = `
       <td>${team.platz}</td>
       <td>${team.name}</td>
-      <td>${team.spiele}</td>
-      <td>${team.punkte}</td>
+      <td>${formatOptional(team.spiele)}</td>
+      <td>${formatOptional(team.siege)}</td>
+      <td>${formatOptional(team.niederlagen)}</td>
+      <td>${formatEinzel(team)}</td>
+      <td>${formatDifferenz(team.satzdifferenz)}</td>
+      <td>${formatOptional(team.punkte)}</td>
     `;
 
     body.appendChild(row);

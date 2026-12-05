@@ -60,5 +60,5 @@ games.json --> scripts/generate_pdf.py --> spielplan.pdf --> index.html (downloa
 { "datum": "26.08.2026", "uhrzeit": "18:30", "gegner": "SV Werder Bremen", "ort": "auswärts", "heimspiel": false }
 
 // table.json — one entry per team, sorted by platz
-{ "platz": 1, "name": "Borussia Düsseldorf", "spiele": 1, "siege": 1, "niederlagen": 0, "punkte": 2, "satzdifferenz": 3 }
+{ "platz": 1, "name": "Borussia Düsseldorf", "spiele": 1, "siege": 1, "niederlagen": 0, "punkte": 2, "satzdifferenz": 3, "einzel_gewonnen": 3, "einzel_verloren": 0 }
 ```
