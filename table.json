@@ -45,6 +45,17 @@
   },
   {
     "platz": 5,
+    "name": "TTC OE Clarity-Tel.Syst.Bad Homburg",
+    "spiele": 10,
+    "siege": 6,
+    "niederlagen": 4,
+    "punkte": 12,
+    "einzel_gewonnen": 22,
+    "einzel_verloren": 20,
+    "satzdifferenz": 2
+  },
+  {
+    "platz": 6,
     "name": "Post SV Mühlhausen",
     "spiele": 9,
     "siege": 5,
@@ -53,17 +64,6 @@
     "einzel_gewonnen": 19,
     "einzel_verloren": 19,
     "satzdifferenz": 0
-  },
-  {
-    "platz": 6,
-    "name": "TTC OE Clarity-Tel.Syst.Bad Homburg",
-    "spiele": 9,
-    "siege": 5,
-    "niederlagen": 4,
-    "punkte": 10,
-    "einzel_gewonnen": 19,
-    "einzel_verloren": 20,
-    "satzdifferenz": -1
   },
   {
     "platz": 7,
@@ -123,12 +123,12 @@
   {
     "platz": 12,
     "name": "ASC Grünwettersbach",
-    "spiele": 9,
+    "spiele": 10,
     "siege": 2,
-    "niederlagen": 7,
+    "niederlagen": 8,
     "punkte": 4,
     "einzel_gewonnen": 12,
-    "einzel_verloren": 25,
-    "satzdifferenz": -13
+    "einzel_verloren": 28,
+    "satzdifferenz": -16
   }
 ]
