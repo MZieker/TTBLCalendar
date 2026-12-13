@@ -2,16 +2,27 @@
   {
     "platz": 1,
     "name": "Borussia Düsseldorf",
-    "spiele": 9,
-    "siege": 9,
+    "spiele": 10,
+    "siege": 10,
     "niederlagen": 0,
-    "punkte": 18,
-    "einzel_gewonnen": 27,
-    "einzel_verloren": 6,
-    "satzdifferenz": 21
+    "punkte": 20,
+    "einzel_gewonnen": 30,
+    "einzel_verloren": 7,
+    "satzdifferenz": 23
   },
   {
     "platz": 2,
+    "name": "SV Werder Bremen",
+    "spiele": 10,
+    "siege": 7,
+    "niederlagen": 3,
+    "punkte": 14,
+    "einzel_gewonnen": 24,
+    "einzel_verloren": 17,
+    "satzdifferenz": 7
+  },
+  {
+    "platz": 3,
     "name": "1. FC Saarbrücken-TT",
     "spiele": 9,
     "siege": 6,
@@ -20,17 +31,6 @@
     "einzel_gewonnen": 20,
     "einzel_verloren": 14,
     "satzdifferenz": 6
-  },
-  {
-    "platz": 3,
-    "name": "SV Werder Bremen",
-    "spiele": 9,
-    "siege": 6,
-    "niederlagen": 3,
-    "punkte": 12,
-    "einzel_gewonnen": 21,
-    "einzel_verloren": 16,
-    "satzdifferenz": 5
   },
   {
     "platz": 4,
@@ -78,17 +78,6 @@
   },
   {
     "platz": 8,
-    "name": "TTC RhönSprudel Fulda-Maberzell",
-    "spiele": 9,
-    "siege": 3,
-    "niederlagen": 6,
-    "punkte": 6,
-    "einzel_gewonnen": 19,
-    "einzel_verloren": 20,
-    "satzdifferenz": -1
-  },
-  {
-    "platz": 9,
     "name": "TTC Schwalbe Bergneustadt",
     "spiele": 9,
     "siege": 3,
@@ -99,7 +88,7 @@
     "satzdifferenz": -3
   },
   {
-    "platz": 10,
+    "platz": 9,
     "name": "TTC Zugbrücke Grenzau",
     "spiele": 9,
     "siege": 3,
@@ -110,15 +99,26 @@
     "satzdifferenz": -8
   },
   {
+    "platz": 10,
+    "name": "TTC RhönSprudel Fulda-Maberzell",
+    "spiele": 10,
+    "siege": 3,
+    "niederlagen": 7,
+    "punkte": 6,
+    "einzel_gewonnen": 20,
+    "einzel_verloren": 23,
+    "satzdifferenz": -3
+  },
+  {
     "platz": 11,
     "name": "TSV Bad Königshofen",
-    "spiele": 9,
+    "spiele": 10,
     "siege": 2,
-    "niederlagen": 7,
+    "niederlagen": 8,
     "punkte": 4,
-    "einzel_gewonnen": 15,
-    "einzel_verloren": 24,
-    "satzdifferenz": -9
+    "einzel_gewonnen": 16,
+    "einzel_verloren": 27,
+    "satzdifferenz": -11
   },
   {
     "platz": 12,
