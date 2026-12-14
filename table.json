@@ -68,13 +68,13 @@
   {
     "platz": 7,
     "name": "BV Borussia 09 Dortmund",
-    "spiele": 9,
-    "siege": 4,
+    "spiele": 10,
+    "siege": 5,
     "niederlagen": 5,
-    "punkte": 8,
-    "einzel_gewonnen": 17,
-    "einzel_verloren": 18,
-    "satzdifferenz": -1
+    "punkte": 10,
+    "einzel_gewonnen": 20,
+    "einzel_verloren": 20,
+    "satzdifferenz": 0
   },
   {
     "platz": 8,
@@ -89,17 +89,6 @@
   },
   {
     "platz": 9,
-    "name": "TTC Zugbrücke Grenzau",
-    "spiele": 9,
-    "siege": 3,
-    "niederlagen": 6,
-    "punkte": 6,
-    "einzel_gewonnen": 16,
-    "einzel_verloren": 24,
-    "satzdifferenz": -8
-  },
-  {
-    "platz": 10,
     "name": "TTC RhönSprudel Fulda-Maberzell",
     "spiele": 10,
     "siege": 3,
@@ -108,6 +97,17 @@
     "einzel_gewonnen": 20,
     "einzel_verloren": 23,
     "satzdifferenz": -3
+  },
+  {
+    "platz": 10,
+    "name": "TTC Zugbrücke Grenzau",
+    "spiele": 10,
+    "siege": 3,
+    "niederlagen": 7,
+    "punkte": 6,
+    "einzel_gewonnen": 18,
+    "einzel_verloren": 27,
+    "satzdifferenz": -9
   },
   {
     "platz": 11,
