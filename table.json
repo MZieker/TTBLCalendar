@@ -23,6 +23,17 @@
   },
   {
     "platz": 3,
+    "name": "TTF Liebherr Ochsenhausen",
+    "spiele": 10,
+    "siege": 7,
+    "niederlagen": 3,
+    "punkte": 14,
+    "einzel_gewonnen": 22,
+    "einzel_verloren": 16,
+    "satzdifferenz": 6
+  },
+  {
+    "platz": 4,
     "name": "1. FC Saarbrücken-TT",
     "spiele": 9,
     "siege": 6,
@@ -31,17 +42,6 @@
     "einzel_gewonnen": 20,
     "einzel_verloren": 14,
     "satzdifferenz": 6
-  },
-  {
-    "platz": 4,
-    "name": "TTF Liebherr Ochsenhausen",
-    "spiele": 9,
-    "siege": 6,
-    "niederlagen": 3,
-    "punkte": 12,
-    "einzel_gewonnen": 19,
-    "einzel_verloren": 15,
-    "satzdifferenz": 4
   },
   {
     "platz": 5,
@@ -56,17 +56,6 @@
   },
   {
     "platz": 6,
-    "name": "Post SV Mühlhausen",
-    "spiele": 9,
-    "siege": 5,
-    "niederlagen": 4,
-    "punkte": 10,
-    "einzel_gewonnen": 19,
-    "einzel_verloren": 19,
-    "satzdifferenz": 0
-  },
-  {
-    "platz": 7,
     "name": "BV Borussia 09 Dortmund",
     "spiele": 10,
     "siege": 5,
@@ -75,6 +64,17 @@
     "einzel_gewonnen": 20,
     "einzel_verloren": 20,
     "satzdifferenz": 0
+  },
+  {
+    "platz": 7,
+    "name": "Post SV Mühlhausen",
+    "spiele": 10,
+    "siege": 5,
+    "niederlagen": 5,
+    "punkte": 10,
+    "einzel_gewonnen": 20,
+    "einzel_verloren": 22,
+    "satzdifferenz": -2
   },
   {
     "platz": 8,
