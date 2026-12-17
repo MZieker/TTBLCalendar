@@ -35,13 +35,13 @@
   {
     "platz": 4,
     "name": "1. FC Saarbrücken-TT",
-    "spiele": 9,
+    "spiele": 10,
     "siege": 6,
-    "niederlagen": 3,
+    "niederlagen": 4,
     "punkte": 12,
-    "einzel_gewonnen": 20,
-    "einzel_verloren": 14,
-    "satzdifferenz": 6
+    "einzel_gewonnen": 22,
+    "einzel_verloren": 17,
+    "satzdifferenz": 5
   },
   {
     "platz": 5,
@@ -79,13 +79,13 @@
   {
     "platz": 8,
     "name": "TTC Schwalbe Bergneustadt",
-    "spiele": 9,
-    "siege": 3,
+    "spiele": 10,
+    "siege": 4,
     "niederlagen": 6,
-    "punkte": 6,
-    "einzel_gewonnen": 19,
-    "einzel_verloren": 22,
-    "satzdifferenz": -3
+    "punkte": 8,
+    "einzel_gewonnen": 22,
+    "einzel_verloren": 24,
+    "satzdifferenz": -2
   },
   {
     "platz": 9,
