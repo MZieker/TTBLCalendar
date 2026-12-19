@@ -35,24 +35,24 @@
   {
     "platz": 4,
     "name": "1. FC Saarbrücken-TT",
-    "spiele": 10,
-    "siege": 6,
+    "spiele": 11,
+    "siege": 7,
     "niederlagen": 4,
-    "punkte": 12,
-    "einzel_gewonnen": 22,
-    "einzel_verloren": 17,
-    "satzdifferenz": 5
+    "punkte": 14,
+    "einzel_gewonnen": 25,
+    "einzel_verloren": 18,
+    "satzdifferenz": 7
   },
   {
     "platz": 5,
     "name": "TTC OE Clarity-Tel.Syst.Bad Homburg",
-    "spiele": 10,
+    "spiele": 11,
     "siege": 6,
-    "niederlagen": 4,
+    "niederlagen": 5,
     "punkte": 12,
-    "einzel_gewonnen": 22,
-    "einzel_verloren": 20,
-    "satzdifferenz": 2
+    "einzel_gewonnen": 23,
+    "einzel_verloren": 23,
+    "satzdifferenz": 0
   },
   {
     "platz": 6,
@@ -89,25 +89,25 @@
   },
   {
     "platz": 9,
-    "name": "TTC RhönSprudel Fulda-Maberzell",
-    "spiele": 10,
-    "siege": 3,
+    "name": "TTC Zugbrücke Grenzau",
+    "spiele": 11,
+    "siege": 4,
     "niederlagen": 7,
-    "punkte": 6,
-    "einzel_gewonnen": 20,
-    "einzel_verloren": 23,
-    "satzdifferenz": -3
+    "punkte": 8,
+    "einzel_gewonnen": 21,
+    "einzel_verloren": 28,
+    "satzdifferenz": -7
   },
   {
     "platz": 10,
-    "name": "TTC Zugbrücke Grenzau",
-    "spiele": 10,
+    "name": "TTC RhönSprudel Fulda-Maberzell",
+    "spiele": 11,
     "siege": 3,
-    "niederlagen": 7,
+    "niederlagen": 8,
     "punkte": 6,
-    "einzel_gewonnen": 18,
-    "einzel_verloren": 27,
-    "satzdifferenz": -9
+    "einzel_gewonnen": 21,
+    "einzel_verloren": 26,
+    "satzdifferenz": -5
   },
   {
     "platz": 11,
