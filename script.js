@@ -3,14 +3,18 @@ const TABLE_DATA_URL = "table.json";
 const OWN_TEAM_NAME = "Borussia Düsseldorf";
 const THEME_STORAGE_KEY = "theme";
 
-const MONTH_NAMES = [
-  "Jan", "Feb", "Mär", "Apr", "Mai", "Jun",
-  "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"
-];
-
 const WEEKDAY_NAMES = [
   "Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"
 ];
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function parseGameDate(datum, uhrzeit) {
   const [day, month, year] = datum.split(".").map(Number);
@@ -58,11 +62,16 @@ function renderTable(table) {
 
   table.forEach((team) => {
     const row = document.createElement("tr");
-    if (team.name === OWN_TEAM_NAME) row.classList.add("is-own-team");
+    const isOwnTeam = team.name === OWN_TEAM_NAME;
+    if (isOwnTeam) row.classList.add("is-own-team");
+
+    const platz = isOwnTeam
+      ? `<span class="rank-badge">${escapeHtml(team.platz)}</span>`
+      : escapeHtml(team.platz);
 
     row.innerHTML = `
-      <td>${team.platz}</td>
-      <td>${team.name}</td>
+      <td>${platz}</td>
+      <td>${escapeHtml(team.name)}</td>
       <td>${formatOptional(team.spiele)}</td>
       <td>${formatOptional(team.siege)}</td>
       <td>${formatOptional(team.niederlagen)}</td>
@@ -83,58 +92,91 @@ function renderGames(games) {
   container.innerHTML = "";
 
   games.forEach((game) => {
-    const card = document.createElement("div");
+    const isNext = Boolean(nextGame) && game === nextGame;
+    const card = document.createElement("article");
     card.className = `game-card ${game.heimspiel ? "is-home" : "is-away"}`;
-    if (nextGame && game === nextGame) card.classList.add("is-next");
+    if (isNext) card.classList.add("is-next");
     if (game.dateObj < now) card.classList.add("is-past");
 
     const day = String(game.dateObj.getDate()).padStart(2, "0");
-    const month = MONTH_NAMES[game.dateObj.getMonth()];
+    const month = String(game.dateObj.getMonth() + 1).padStart(2, "0");
+    const year = game.dateObj.getFullYear();
     const weekday = WEEKDAY_NAMES[game.dateObj.getDay()];
-    const matchup = game.heimspiel
-      ? `Borussia Düsseldorf – ${game.gegner}`
-      : `${game.gegner} – Borussia Düsseldorf`;
     const typeLabel = game.heimspiel ? "Heim" : "Auswärts";
+    const meta = [`${weekday}, ${game.uhrzeit} Uhr`];
+    if (game.heimspiel) meta.push(game.ort);
 
     card.innerHTML = `
       <div class="game-date">
-        <span class="day">${day}</span>
-        <span class="month">${month}</span>
+        <span class="day">${day}.${month}.</span>
+        <span class="year">${year}</span>
       </div>
       <div class="game-details">
-        <p class="game-opponent">${matchup}</p>
-        <p class="game-meta">
-          <span class="type-badge">${typeLabel}</span>
-          <span>${weekday}, ${game.datum}</span>
-          <span>${game.uhrzeit} Uhr</span>
-          <span>${game.ort}</span>
-        </p>
+        <h3 class="game-opponent">${escapeHtml(game.gegner)}</h3>
+        <p class="game-meta">${meta.map(escapeHtml).join(" · ")}</p>
       </div>
-      ${nextGame && game === nextGame ? '<span class="game-badge">Nächstes Spiel</span>' : ""}
+      <span class="type-badge">${typeLabel}</span>
     `;
+    if (isNext) card.setAttribute("aria-label", `Nächstes Spiel: ${typeLabel}spiel gegen ${game.gegner}`);
 
     container.appendChild(card);
   });
 }
 
+let heroGame;
+
+function renderHero(nextGame) {
+  if (nextGame === heroGame) return;
+  heroGame = nextGame;
+
+  const titleEl = document.getElementById("countdown-title");
+  const typeEl = document.getElementById("next-type");
+  const matchupEl = document.getElementById("next-matchup");
+  const metaEl = document.getElementById("next-meta");
+
+  if (!nextGame) {
+    titleEl.textContent = "Saison beendet";
+    typeEl.hidden = true;
+    metaEl.hidden = true;
+    matchupEl.textContent = "Aktuell sind keine weiteren Spiele geplant.";
+    return;
+  }
+
+  titleEl.textContent = "Nächstes Spiel";
+  typeEl.hidden = false;
+  typeEl.textContent = nextGame.heimspiel ? "Heimspiel" : "Auswärtsspiel";
+  typeEl.classList.toggle("is-away", !nextGame.heimspiel);
+
+  const opponent = escapeHtml(nextGame.gegner);
+  const own = escapeHtml(OWN_TEAM_NAME);
+  const vs = '<span class="vs">vs.</span>';
+  matchupEl.innerHTML = nextGame.heimspiel
+    ? `${own} ${vs} ${opponent}`
+    : `${opponent} ${vs} ${own}`;
+
+  const weekday = WEEKDAY_NAMES[nextGame.dateObj.getDay()];
+  document.getElementById("next-date").textContent = `${weekday}, ${nextGame.datum}`;
+  document.getElementById("next-time").textContent = `${nextGame.uhrzeit} Uhr`;
+  document.getElementById("next-venue").textContent = nextGame.heimspiel ? nextGame.ort : "";
+  document.getElementById("next-venue-item").hidden = !nextGame.heimspiel;
+  metaEl.hidden = false;
+}
+
 function updateCountdown(games) {
   const now = new Date();
   const nextGame = games.find((g) => g.dateObj >= now);
+  renderHero(nextGame);
 
   const daysEl = document.getElementById("cd-days");
   const hoursEl = document.getElementById("cd-hours");
   const minutesEl = document.getElementById("cd-minutes");
   const secondsEl = document.getElementById("cd-seconds");
-  const infoEl = document.getElementById("next-game-info");
-  const titleEl = document.getElementById("countdown-title");
 
   if (!nextGame) {
-    titleEl.textContent = "Saison beendet";
     daysEl.textContent = "--";
     hoursEl.textContent = "--";
     minutesEl.textContent = "--";
     secondsEl.textContent = "--";
-    infoEl.textContent = "Aktuell sind keine weiteren Spiele geplant.";
     return;
   }
 
@@ -144,12 +186,10 @@ function updateCountdown(games) {
   const minutes = Math.floor((diff / (1000 * 60)) % 60);
   const seconds = Math.floor((diff / 1000) % 60);
 
-  daysEl.textContent = String(days);
+  daysEl.textContent = String(days).padStart(2, "0");
   hoursEl.textContent = String(hours).padStart(2, "0");
   minutesEl.textContent = String(minutes).padStart(2, "0");
   secondsEl.textContent = String(seconds).padStart(2, "0");
-
-  infoEl.textContent = `gegen ${nextGame.gegner} am ${nextGame.datum} um ${nextGame.uhrzeit} Uhr · ${nextGame.ort}`;
 }
 
 function getStoredTheme() {
@@ -181,11 +221,9 @@ function applyTheme(theme) {
   const toggle = document.getElementById("theme-toggle");
   if (!toggle) return;
 
+  // Die Icons (Mond/Sonne) schaltet style.css über data-theme um.
   toggle.setAttribute("aria-pressed", String(isDark));
-  const icon = toggle.querySelector(".theme-toggle-icon");
-  const text = toggle.querySelector(".theme-toggle-text");
-  if (icon) icon.textContent = isDark ? "☀️" : "🌙";
-  if (text) text.textContent = isDark ? "Light Mode" : "Dark Mode";
+  toggle.setAttribute("aria-label", isDark ? "Light Mode einschalten" : "Dark Mode einschalten");
 }
 
 function initTheme() {
@@ -216,6 +254,8 @@ async function initGames() {
     document.getElementById("games-list").innerHTML =
       "<p class=\"load-error\">Die Spieldaten konnten nicht geladen werden.</p>";
     document.getElementById("countdown-title").textContent = "Fehler beim Laden";
+    document.getElementById("next-matchup").textContent =
+      "Die Spieldaten konnten nicht geladen werden.";
   }
 }
 
