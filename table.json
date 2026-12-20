@@ -13,13 +13,13 @@
   {
     "platz": 2,
     "name": "SV Werder Bremen",
-    "spiele": 10,
-    "siege": 7,
+    "spiele": 11,
+    "siege": 8,
     "niederlagen": 3,
-    "punkte": 14,
-    "einzel_gewonnen": 24,
+    "punkte": 16,
+    "einzel_gewonnen": 27,
     "einzel_verloren": 17,
-    "satzdifferenz": 7
+    "satzdifferenz": 10
   },
   {
     "platz": 3,
@@ -45,6 +45,17 @@
   },
   {
     "platz": 5,
+    "name": "BV Borussia 09 Dortmund",
+    "spiele": 11,
+    "siege": 6,
+    "niederlagen": 5,
+    "punkte": 12,
+    "einzel_gewonnen": 23,
+    "einzel_verloren": 22,
+    "satzdifferenz": 1
+  },
+  {
+    "platz": 6,
     "name": "TTC OE Clarity-Tel.Syst.Bad Homburg",
     "spiele": 11,
     "siege": 6,
@@ -55,26 +66,15 @@
     "satzdifferenz": 0
   },
   {
-    "platz": 6,
-    "name": "BV Borussia 09 Dortmund",
-    "spiele": 10,
-    "siege": 5,
-    "niederlagen": 5,
-    "punkte": 10,
-    "einzel_gewonnen": 20,
-    "einzel_verloren": 20,
-    "satzdifferenz": 0
-  },
-  {
     "platz": 7,
     "name": "Post SV Mühlhausen",
-    "spiele": 10,
+    "spiele": 11,
     "siege": 5,
-    "niederlagen": 5,
+    "niederlagen": 6,
     "punkte": 10,
     "einzel_gewonnen": 20,
-    "einzel_verloren": 22,
-    "satzdifferenz": -2
+    "einzel_verloren": 25,
+    "satzdifferenz": -5
   },
   {
     "platz": 8,
@@ -111,17 +111,6 @@
   },
   {
     "platz": 11,
-    "name": "TSV Bad Königshofen",
-    "spiele": 10,
-    "siege": 2,
-    "niederlagen": 8,
-    "punkte": 4,
-    "einzel_gewonnen": 16,
-    "einzel_verloren": 27,
-    "satzdifferenz": -11
-  },
-  {
-    "platz": 12,
     "name": "ASC Grünwettersbach",
     "spiele": 10,
     "siege": 2,
@@ -130,5 +119,16 @@
     "einzel_gewonnen": 12,
     "einzel_verloren": 28,
     "satzdifferenz": -16
+  },
+  {
+    "platz": 12,
+    "name": "TSV Bad Königshofen",
+    "spiele": 11,
+    "siege": 2,
+    "niederlagen": 9,
+    "punkte": 4,
+    "einzel_gewonnen": 18,
+    "einzel_verloren": 30,
+    "satzdifferenz": -12
   }
 ]
